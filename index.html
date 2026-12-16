@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnlyExif — Free Offline EXIF &amp; GPS Metadata Stripper</title>
+  <meta name="description" content="Strip EXIF, GPS location, camera details, and hidden metadata from JPEG, PNG, and WebP photos 100% offline in your browser. Zero uploads, lossless.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://onlyexif.pages.dev/">
+  <meta property="og:title" content="OnlyExif — Free Offline EXIF &amp; GPS Metadata Stripper">
+  <meta property="og:description" content="Remove EXIF, GPS coordinates, and camera metadata from photos locally in your browser without losing image quality.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://onlyexif.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M16 26s8-4 8-10V7l-8-3-8 3v9c0 6 8 10 8 10z' fill='none' stroke='%23f59e0b' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m12.5 15.5 2.5 2.5 4.5-4.5' fill='none' stroke='%23f59e0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">OnlyExif</div>
+          <div class="brand-sub">Remove GPS, camera &amp; hidden photo data locally</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme"></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-title">Add Photos</div>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop photos here or click to browse">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="dropzone-text">Drop JPEG, PNG, or WebP</div>
+            <div class="dropzone-hint">anywhere in window, paste (Ctrl+V), or click</div>
+          </div>
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+        </div>
+
+        <details class="card collapsible-card">
+          <summary class="card-title collapsible-summary">
+            <span>Global Strip Rules</span>
+            <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="collapsible-body">
+            <label class="toggle-row">
+              <span>GPS Location</span>
+              <input type="checkbox" data-global-cat="gps" checked>
+            </label>
+            <label class="toggle-row">
+              <span>Camera &amp; Photo EXIF</span>
+              <input type="checkbox" data-global-cat="exif" checked>
+            </label>
+            <label class="toggle-row">
+              <span>XMP, IPTC &amp; Comments</span>
+              <input type="checkbox" data-global-cat="xmp_iptc_comment" checked>
+            </label>
+            <label class="toggle-row">
+              <span>PNG Text &amp; Timestamps</span>
+              <input type="checkbox" data-global-cat="text" checked>
+            </label>
+            <label class="toggle-row">
+              <span>Color Profile (ICC)</span>
+              <input type="checkbox" data-global-cat="icc">
+            </label>
+          </div>
+        </details>
+
+        <div class="card">
+          <div class="card-title">Session Summary</div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Files</div>
+              <div id="statFiles" class="stat-value">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Metadata Saved</div>
+              <div id="statSaved" class="stat-value">0 B</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="downloadAllBtn" class="btn btn-primary" type="button" disabled>Download All</button>
+            <button id="clearBtn" class="btn btn-danger" type="button" disabled>Clear</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content-pane" aria-live="polite">
+        <div id="windowDropOverlay" class="window-drop-overlay" hidden>
+          <div class="window-drop-box">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div class="window-drop-title">Drop photos here</div>
+            <div class="window-drop-sub">JPEG, PNG, and WebP supported &bull; 100% offline</div>
+          </div>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted);">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <h2>No photos loaded yet</h2>
+          <p>Drag and drop photos anywhere in this window to inspect and strip EXIF, GPS, XMP, and text chunks. Everything runs locally in your browser.</p>
+        </div>
+        <div id="fileList" class="file-list" hidden></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span class="footer-note">All processing runs locally in your browser. Files never leave your device.</span>
+        <details class="footer-details">
+          <summary>About &amp; Supported Formats</summary>
+          <p>OnlyExif inspects and removes EXIF, GPS coordinates, XMP, IPTC, timestamps, and text comments losslessly at the binary level without re-encoding your pixels. Supports JPEG, PNG, and WebP. 100% client-side, zero uploads, zero tracking.</p>
+        </details>
+      </div>
+      <div class="support-row">
+        <span class="footer-note">Found this useful?</span>
+        <a class="buymeachai-btn" href="https://buymeachai.in/roy_a13" target="_blank" rel="noopener noreferrer">&#9749; Buy me a chai</a>
+        <a class="bmc-btn" href="https://www.buymeacoffee.com/roy_a13" target="_blank" rel="noopener noreferrer">
+          <img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%F0%9F%8D%BA&slug=roy_a13&button_colour=f5c211&font_colour=000000&font_family=Poppins&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee">
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
