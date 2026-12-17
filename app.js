@@ -1139,3 +1139,21 @@
     }
   });
 })();
+
+(() => {
+  const btn = document.getElementById("smokeBtn");
+  const pop = document.getElementById("smokePopover");
+  const closeBtn = document.getElementById("smokeCloseBtn");
+  const qrTrigger = document.getElementById("smokeQrTrigger");
+  const lb = document.getElementById("smokeLightbox");
+  const lbClose = document.getElementById("smokeLightboxCloseBtn");
+  if (!btn || !pop) return;
+  const setOpen = (o) => { pop.hidden = !o; btn.setAttribute("aria-expanded", String(o)); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(pop.hidden); });
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  qrTrigger?.addEventListener("click", () => { setOpen(false); if (lb) lb.hidden = false; });
+  lbClose?.addEventListener("click", () => { if (lb) lb.hidden = true; });
+  lb?.addEventListener("click", (e) => { if (e.target === lb) lb.hidden = true; });
+  document.addEventListener("click", (e) => { if (!pop.hidden && !e.target.closest(".smoke-wrap")) setOpen(false); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (lb && !lb.hidden) lb.hidden = true; else if (!pop.hidden) setOpen(false); } });
+})();
