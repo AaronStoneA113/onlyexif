@@ -753,8 +753,8 @@ textarea {
 .app-footer {
   background: var(--surface);
   border-top: 1px solid var(--border);
-  padding: 0.55rem 1.25rem;
-  font-size: 0.75rem;
+  padding: 8px 18px;
+  font-size: 12px;
   color: var(--muted);
   display: flex;
   align-items: center;
