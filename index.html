@@ -13,8 +13,16 @@
   <meta property="og:description" content="Remove EXIF, GPS coordinates, and camera metadata from photos locally in your browser without losing image quality.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://onlyexif.pages.dev/">
+  <meta property="og:image" content="https://onlyexif.pages.dev/assets/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OnlyExif - Free Offline EXIF &amp; GPS Metadata Stripper">
+  <meta name="twitter:description" content="Remove EXIF, GPS coordinates, and camera metadata from photos locally in your browser without losing image quality.">
+  <meta name="twitter:image" content="https://onlyexif.pages.dev/assets/og-preview.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"OnlyExif","url":"https://onlyexif.pages.dev/","description":"Strip EXIF, GPS location, camera details, and hidden metadata from JPEG, PNG, and WebP photos 100% offline in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Cpath d='M16 26s8-4 8-10V7l-8-3-8 3v9c0 6 8 10 8 10z' fill='none' stroke='%23f59e0b' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m12.5 15.5 2.5 2.5 4.5-4.5' fill='none' stroke='%23f59e0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <div class="app-shell">
@@ -51,7 +59,7 @@
             <div class="dropzone-text">Drop JPEG, PNG, or WebP</div>
             <div class="dropzone-hint">anywhere in window, paste (Ctrl+V), or click</div>
           </div>
-          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+          <input id="fileInput" aria-label="Choose photos to strip metadata" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
         </div>
 
         <details class="card collapsible-card">
@@ -171,6 +179,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
