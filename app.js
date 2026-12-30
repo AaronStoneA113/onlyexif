@@ -829,7 +829,7 @@
       badgeHtml = `<span class="badge badge-kept">${keptControls.length} kept</span>`;
     }
 
-    const gpsBadgeHtml = hasGps ? `<span class="badge badge-gps" title="Contains GPS coordinates">GPS</span>` : "";
+    const gpsBadgeHtml = hasGps ? `<span class="badge badge-gps">GPS</span>` : "";
     card.querySelector(".file-badges").innerHTML = `${gpsBadgeHtml}${badgeHtml}`;
 
     const inspectBtn = card.querySelector('[data-action="inspect"]');
@@ -960,7 +960,7 @@
               : ""
           }
           <button class="btn btn-primary btn-sm" data-action="download" type="button">Download</button>
-          <button class="btn-remove" data-action="remove" type="button" aria-label="Remove file" title="Remove">&times;</button>
+          <button class="btn-remove" data-action="remove" type="button" aria-label="Remove file">&times;</button>
         </div>
       </div>
       <div class="meta-tags"></div>
