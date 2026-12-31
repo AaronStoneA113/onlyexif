@@ -12,7 +12,7 @@ jobs:
       contents: read
       deployments: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
